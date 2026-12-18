@@ -4,7 +4,7 @@ https://drive.google.com/file/d/1sPd4nY2-WrmMHjO102sipWVOmuNaxxfd/view?usp=shari
 
 # E-commerce Inventory API
 
-REST API Laravel untuk mengelola kategori, produk, persediaan, dan diskon e-commerce. API menyediakan autentikasi JWT bagi administrator, validasi input, respons JSON konsisten, serta dokumentasi OpenAPI/Swagger dan koleksi Postman.
+REST API Laravel untuk mengelola kategori, produk, persediaan, dan diskon e-commerce. API menyediakan autentikasi JWT bagi administrator, validasi input, respons JSON konsisten, serta koleksi Postman untuk dokumentasi dan pengujian endpoint.
 
 ## Fitur
 
@@ -15,7 +15,7 @@ REST API Laravel untuk mengelola kategori, produk, persediaan, dan diskon e-comm
 - Login, logout, refresh token, dan profil pengguna dengan JWT.
 - Operasi tulis dan manajemen diskon hanya untuk admin.
 - Diskon aktif dengan validasi periode agar tidak tumpang tindih.
-- Swagger UI dan Postman collection untuk eksplorasi endpoint.
+- Koleksi Postman untuk dokumentasi dan eksplorasi endpoint.
 
 ## Teknologi
 
@@ -71,13 +71,12 @@ ADMIN_EMAIL=admin@example.com
 ADMIN_PASSWORD=change-this-password
 ```
 
-Siapkan key aplikasi, secret JWT, skema, data contoh, dan dokumen Swagger:
+Siapkan key aplikasi, secret JWT, skema, dan data contoh:
 
 ```powershell
 php artisan key:generate
 php artisan jwt:secret
 php artisan migrate --seed
-php artisan l5-swagger:generate
 ```
 
 `migrate:fresh --seed` membuat ulang seluruh tabel dan menghapus data yang ada; gunakan hanya pada database yang aman untuk direset.
@@ -177,19 +176,9 @@ Contoh respons nilai inventaris:
 
 Penjualan melebihi stok mengembalikan `409 Conflict` dan tidak mengubah stok. Harga pada `discounted_price` hanya ditampilkan jika ada diskon aktif yang berlaku hari ini; `price` dan nilai inventaris tetap memakai harga asli.
 
-## Swagger / OpenAPI
-
-Generate spesifikasi setelah perubahan anotasi:
-
-```powershell
-php artisan l5-swagger:generate
-```
-
-Dengan server berjalan, buka [http://127.0.0.1:8000/api/documentation](http://127.0.0.1:8000/api/documentation). Tombol **Authorize** menerima JWT Bearer untuk endpoint yang memerlukannya.
-
 ## Postman
 
-Impor file berikut melalui **Import** di Postman:
+Dokumentasi dan pengujian API dilakukan melalui Postman. Impor file berikut melalui **Import**:
 
 - `postman/Inventory-API.postman_collection.json`
 - `postman/Inventory-API.postman_environment.json`
@@ -217,7 +206,6 @@ app/
   Http/Requests/    Validasi input
   Http/Resources/   Format resource JSON
   Models/           Model Eloquent dan relasi
-  OpenApi/          Metadata OpenAPI
   Services/         Logika stok dan diskon
 database/
   factories/        Factory model

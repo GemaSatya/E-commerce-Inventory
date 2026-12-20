@@ -214,12 +214,3 @@ database/
 postman/            Koleksi dan environment Postman
 routes/api.php      Definisi route API
 tests/Feature/      Tes endpoint dan autentikasi
-```
-
-## Video Dokumentasi
-
-[LINK VIDEO DI SINI]
-
-## Catatan pengiriman
-
-Workspace ini belum memiliki repository Git yang dapat diverifikasi. Setelah meninjau perubahan, inisialisasi repository, pastikan `.env` dan `JWT_SECRET` tidak ikut ditambahkan, kemudian push ke remote dan ganti placeholder video di atas dengan link yang dapat diakses penguji.
